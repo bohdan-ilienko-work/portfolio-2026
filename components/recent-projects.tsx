@@ -56,12 +56,12 @@ export const RecentProjects = () => {
   }, []);
 
   return (
-    <section id="projects" className="py-12 sm:py-20">
+    <section id="projects" className="portfolio-section">
       <h2 className="heading">
         {t('headingPrefix')} <span className="text-purple">{t('headingHighlight')}</span>
       </h2>
 
-      <div className="mt-6 flex flex-wrap items-center justify-center gap-x-24 gap-y-6 sm:mt-10 sm:gap-y-24 sm:p-4">
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-x-24 gap-y-6 sm:p-4 md:mt-10 md:gap-y-24">
         {projects.map(
           (project) => {
             const {

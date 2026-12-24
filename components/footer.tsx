@@ -49,7 +49,7 @@ export const Footer = () => {
   }, [isContactPopupOpen]);
 
   return (
-    <footer id="contact" className="mb-[100px] w-full pb-10 md:mb-auto">
+    <footer id="contact" className="mb-8 w-full scroll-mt-16 pb-8 pt-6 md:mb-auto md:scroll-mt-0 md:pb-10 md:pt-0">
       <div className="absolute -bottom-72 left-0 min-h-96 w-full">
         <Image
           src="/footer-grid.svg"
@@ -149,7 +149,7 @@ export const Footer = () => {
         </div>
       </div>
 
-      <div className="relative z-[999] mt-16 flex flex-col items-center justify-between gap-4 md:mt-16 md:flex-row md:gap-0">
+      <div className="relative z-[999] mt-8 flex flex-col items-center justify-between gap-4 md:mt-16 md:flex-row md:gap-0">
         <p className="text-sm font-light md:text-base md:font-normal">
           {t('copyright', { year: new Date().getFullYear() })}{' '}
           <Link

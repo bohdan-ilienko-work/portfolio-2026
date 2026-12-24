@@ -99,7 +99,7 @@ export const InfiniteMovingCards = ({
       <ul
         ref={scrollerRef}
         className={cn(
-          'flex w-max min-w-full shrink-0 flex-nowrap gap-16 py-4',
+          'flex w-max min-w-full shrink-0 flex-nowrap gap-16 py-2 md:py-4',
           start && 'motion-safe:animate-scroll',
           !isVisible && '[animation-play-state:paused]',
           pauseOnHover && 'hover:[animation-play-state:paused]'

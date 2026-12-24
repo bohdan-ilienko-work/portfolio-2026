@@ -13,12 +13,12 @@ export const Approach = () => {
   const t = useTranslations('common');
 
   return (
-    <section id="approach" className="w-full py-20">
+    <section id="approach" className="portfolio-section w-full">
       <h2 className="heading">
         {t('approach.headingPrefix')} <span className="text-purple">{t('approach.headingHighlight')}</span>
       </h2>
 
-      <div className="my-20 flex flex-col items-center justify-center gap-4 lg:flex-row">
+      <div className="mt-6 flex flex-col items-center justify-center gap-4 md:my-20 lg:flex-row">
         {phases.map(({number, title, description, colors}) => (
           <article
             key={number}

@@ -9,12 +9,12 @@ export const Education = () => {
   const t = useTranslations('cv');
 
   return (
-    <section id="education" className="py-20">
+    <section id="education" className="portfolio-section">
       <h2 className="heading">
         {t('education.headingPrefix')} <span className="text-purple">{t('education.headingHighlight')}</span>
       </h2>
 
-      <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 gap-6 md:mt-12 md:gap-8 lg:grid-cols-2">
         {educationItems.map((item) => (
           <article
             key={item.id}

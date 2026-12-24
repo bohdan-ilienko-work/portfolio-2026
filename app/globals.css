@@ -238,15 +238,12 @@
     @apply text-center text-4xl font-bold md:text-5xl;
   }
 
-  .black-gradient {
-    background: linear-gradient(90deg, #161a31 0%, #06091f 100%);
+  .portfolio-section {
+    @apply scroll-mt-16 py-6 md:scroll-mt-0 md:py-20;
   }
 
-  @media (max-width: 767px) {
-    #contact {
-      margin-bottom: 2rem;
-      padding-bottom: 2rem;
-    }
+  .black-gradient {
+    background: linear-gradient(90deg, #161a31 0%, #06091f 100%);
   }
 
   /* Chat assistant motion: the only looping animations in the chat. Both are off under reduced motion. */

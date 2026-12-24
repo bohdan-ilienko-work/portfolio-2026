@@ -14,13 +14,13 @@ export const Clients = () => {
   }));
 
   return (
-    <section id="testimonials" className="py-20">
+    <section id="testimonials" className="portfolio-section">
       <h2 className="heading">
         {t('headingPrefix')} <span className="text-purple">{t('headingHighlight')}</span>
       </h2>
 
-      <div className="flex flex-col items-center max-lg:mt-10">
-        <div className="relative flex h-[50vh] flex-col items-center justify-center overflow-hidden rounded-md antialiased md:h-[30rem]">
+      <div className="mt-4 flex flex-col items-center md:mt-10 lg:mt-0">
+        <div className="relative flex flex-col items-center justify-center overflow-hidden rounded-md antialiased md:h-[30rem]">
           <InfiniteMovingCards items={translatedTestimonials} direction="right" speed="slow" />
         </div>
       </div>

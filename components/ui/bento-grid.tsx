@@ -31,7 +31,7 @@ export const BentoGrid = ({
   return (
     <div
       className={cn(
-        'mx-auto grid max-w-7xl grid-cols-1 gap-8 md:grid-cols-5',
+        'mx-auto grid max-w-7xl grid-cols-1 gap-5 md:grid-cols-5 md:gap-8',
         className
       )}
     >

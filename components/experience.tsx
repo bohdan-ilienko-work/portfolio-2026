@@ -8,12 +8,12 @@ export const Experience = () => {
   const t = useTranslations('experience');
 
   return (
-    <section id="experience" className="py-20">
+    <section id="experience" className="portfolio-section">
       <h2 className="heading">
         {t('headingPrefix')} <span className="text-purple">{t('headingHighlight')}</span>
       </h2>
 
-      <div className="mt-12 grid w-full grid-cols-1 gap-10 lg:grid-cols-4">
+      <div className="mt-6 grid w-full grid-cols-1 gap-6 md:mt-12 md:gap-10 lg:grid-cols-4">
         {workExperience.map((experience) => (
           <Button
             key={experience.id}

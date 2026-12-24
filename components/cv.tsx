@@ -11,7 +11,7 @@ export const Cv = () => {
   const t = useTranslations('cv');
 
   return (
-    <section id="cv" className="py-20">
+    <section id="cv" className="portfolio-section">
       <h2 className="heading">
         {t('headingPrefix')} <span className="text-purple">{t('headingHighlight')}</span>
       </h2>
@@ -21,7 +21,7 @@ export const Cv = () => {
       </p>
 
       <div
-        className="mt-10 w-full overflow-hidden rounded-3xl border"
+        className="mt-6 w-full overflow-hidden rounded-3xl border md:mt-10"
         style={{
           borderColor: 'var(--border-medium)',
           background: 'linear-gradient(to bottom, var(--overlay-subtle), transparent)',

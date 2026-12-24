@@ -58,7 +58,7 @@ export const Hero = () => {
   };
 
   return (
-    <div className="pb-20 pt-36">
+    <div className="pb-10 pt-28 md:pb-20 md:pt-36">
       <div>
         <Spotlight
           className="-left-10 -top-40 h-screen md:-left-32 md:-top-20"
@@ -72,7 +72,7 @@ export const Hero = () => {
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-white [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)] dark:bg-black-100" />
       </div>
 
-      <div className="relative z-10 my-20 flex justify-center">
+      <div className="relative z-10 flex justify-center md:my-20">
         <div className="flex max-w-[89vw] flex-col items-center justify-center md:max-w-2xl lg:max-w-[60vw]">
           <h2 className="max-w-80 text-center text-xs uppercase tracking-widest text-[--text-secondary]">
             {t('role')}
