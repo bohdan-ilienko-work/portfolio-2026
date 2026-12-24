@@ -6,13 +6,18 @@
         "sourceCode": "Изходен код",
         "sourceSelection": "Селекция от код",
         "items": {
+            "crownmere": {
+                "title": "Crownmere",
+                "description": "Офлайн стратегическа игра за един играч, която може да се играе в браузър, на iOS и Android. Включва симулация на кампания, дипломация, търговия и битки в реално време.",
+                "roadmap": "Планирани са кооперативна кампания и онлайн мачове срещу други играчи."
+            },
             "bookPortfolio": {
                 "title": "Book Portfolio",
                 "description": "React portfolio шаблон във формат на книга с mobile поддръжка и i18n."
             },
             "rixLogger": {
                 "title": "Rix Logger",
-                "description": "Telegram бот + мини-приложение за грижа за домашни любимци: разходки с GPS, хранене, тегло, бележки и мултипотребителски роли."
+                "description": "Telegram бот за грижа за домашни любимци."
             },
             "ticketing": {
                 "title": "Ticketing",
@@ -20,7 +25,7 @@
             },
             "pharmacyApi": {
                 "title": "Pharmacy API",
-                "description": "NestJS API с MS SQL, JWT auth и Swagger документация за аптечни отчети."
+                "description": "API за аптечни наличности и отчети за продажби."
             }
         },
         "labels": {

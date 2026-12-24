@@ -6,13 +6,18 @@
     "sourceCode": "Source Code",
     "sourceSelection": "Выбор репозитория",
     "items": {
+      "crownmere": {
+        "title": "Crownmere",
+        "description": "Одиночная офлайн-стратегия для браузера, iOS и Android с симуляцией кампании, дипломатией, торговлей и боями в реальном времени.",
+        "roadmap": "В планах кооперативная кампания и онлайн-матчи против других игроков."
+      },
       "bookPortfolio": {
         "title": "Book Portfolio",
         "description": "React-портфолио в формате книги с поддержкой мобильных устройств и i18n."
       },
       "rixLogger": {
         "title": "Rix Logger",
-        "description": "Telegram-бот + мини-приложение для ухода за питомцами: прогулки с GPS, кормление, вес, заметки и мультипользовательские роли."
+        "description": "Telegram-бот для ухода за питомцами."
       },
       "ticketing": {
         "title": "Ticketing",
@@ -20,7 +25,7 @@
       },
       "pharmacyApi": {
         "title": "Pharmacy API",
-        "description": "NestJS API с MS SQL, JWT auth и Swagger-документацией для аптечной отчётности."
+        "description": "API для учёта лекарств и отчётов о продажах."
       }
     },
     "labels": {

@@ -233,6 +233,18 @@
   ],
   "projects": [
     {
+      "name": "Crownmere",
+      "summary": "The campaign simulates 24 realms across 60 provinces. It includes diplomacy, trade and real-time land and naval battles. A shared TypeScript simulation handles the campaign, battle resolution and replays. The in-game Codex is a searchable reference for rules and units. OpenAI Codex (ChatGPT) was used as a development tool.",
+      "technologies": [
+        "TypeScript",
+        "React",
+        "Babylon.js",
+        "WebGL 2",
+        "Capacitor",
+        "Vite"
+      ]
+    },
+    {
       "name": "Book Portfolio",
       "period": "2024-01",
       "summary": "React portfolio template in book format with mobile responsiveness",
@@ -253,13 +265,19 @@
         "NestJS",
         "PostgreSQL",
         "Docker",
-        "Telegram Bot API"
+        "Telegram Bot API",
+        "Leaflet"
       ]
+    },
+    {
+      "name": "Pharmacy API",
+      "summary": "NestJS API with MS SQL, JWT auth and Swagger docs for pharmacy inventory and sales reporting. Its public source includes GET /medication, GET /statistics/daily-sales and GET /statistics/top-sold-medications. Swagger is served at /docs.",
+      "technologies": ["TypeScript", "NestJS", "MS SQL", "TypeORM", "JWT", "Swagger"]
     },
     {
       "name": "Ticketing",
       "period": "2023-09 to 2023-11",
-      "summary": "Microservice ticketing app with JWT auth and card payment booking flow",
+      "summary": "Microservice ticketing app with JWT auth, ticket listings, reservations, card payments and order expiry. Tickets, orders, payments and expiry exchange events through NATS Streaming.",
       "technologies": [
         "Node.js",
         "TypeScript",
@@ -269,12 +287,9 @@
         "Mongoose",
         "Docker",
         "DigitalOcean",
-        "Kubernetes"
+        "Kubernetes",
+        "NATS Streaming"
       ]
-    },
-    {
-      "name": "Pharmacy API",
-      "summary": "NestJS API with MS SQL, JWT auth, and Swagger docs for reporting"
     }
   ],
   "languages": [

@@ -7,6 +7,8 @@ import { useEffect, useRef, useState } from 'react';
 import { FaLocationArrow } from 'react-icons/fa6';
 
 import { projects } from '@/data';
+import { deriveTechName } from '@/lib/chat/card-registry';
+import { cn } from '@/lib/utils';
 
 import { PinContainer } from './ui/3d-pin';
 
@@ -15,6 +17,8 @@ type PopupState = null | {
   projectTitle: string;
   options: Array<{ label: string; href: string }>;
 };
+
+const whiteIcons = ['/tech-icons/express.svg', '/tech-icons/jsonwebtokens.svg', '/tech-icons/codex.svg'];
 
 export const RecentProjects = () => {
   const [activeSourcePopup, setActiveSourcePopup] = useState<PopupState>(null);
@@ -70,9 +74,10 @@ export const RecentProjects = () => {
               titleKey,
               visitLinks
             } = project;
-            const imgPosition = 'imgPosition' in project ? project.imgPosition : undefined;
+            const centerCover = 'centerCover' in project && project.centerCover;
             const title = t(titleKey);
             const description = t(desKey);
+            const roadmap = 'roadmapKey' in project ? t(project.roadmapKey) : undefined;
             const mappedVisitLinks = visitLinks.map((visitLink) => ({
               label: t(visitLink.labelKey),
               href: visitLink.href
@@ -86,7 +91,10 @@ export const RecentProjects = () => {
             return (
               <div
                 key={id}
-                className="flex h-[31rem] w-[90vw] items-center justify-center sm:h-[35rem] sm:w-[570px] lg:min-h-[31rem]"
+                className={cn(
+                  'flex h-[31rem] w-[90vw] items-center justify-center sm:h-[35rem] sm:w-[570px] lg:min-h-[31rem]',
+                  roadmap && 'h-[36rem] sm:h-[41rem]'
+                )}
               >
                 <PinContainer
                   title={t('visit')}
@@ -114,8 +122,8 @@ export const RecentProjects = () => {
                       width={464}
                       src={img}
                       alt={title}
-                      sizes="(min-width: 640px) 490px, 69vw"
-                      className={`absolute ${imgPosition === 'top' ? 'top-0' : 'bottom-0'} z-10 h-auto w-[86%]`}
+                      sizes={centerCover ? '(min-width: 640px) 536px, 75vw' : '(min-width: 640px) 490px, 69vw'}
+                      className={cn('absolute z-10 h-auto', centerCover ? 'w-[94%] rounded-lg' : 'bottom-0 w-[86%]')}
                     />
                   </div>
 
@@ -127,37 +135,32 @@ export const RecentProjects = () => {
                   </h3>
 
                   <p
-                    className="line-clamp-2 text-sm font-light lg:text-xl lg:font-normal"
+                    className={cn('text-sm font-light lg:text-xl lg:font-normal', !roadmap && 'line-clamp-2')}
                     style={{ color: 'var(--text-secondary)' }}
                   >
                     {description}
                   </p>
 
-                  <div className="mb-3 mt-7 flex items-center justify-between">
-                    <div className="flex items-center">
-                      {iconLists.map((icon, i) => (
-                        <div
-                          key={icon}
-                          className="flex h-8 w-8 items-center justify-center rounded-full border lg:h-10 lg:w-10"
-                          style={{
-                            transform: `translateX(-${5 * i * 2}px)`,
-                            borderColor: 'var(--border-medium)',
-                            backgroundColor: 'var(--surface-card)'
-                          }}
-                        >
-                          <Image
-                            height={40}
-                            width={40}
-                            src={icon}
-                            alt="Technology icon"
-                            unoptimized
-                            className="p-2"
-                          />
-                        </div>
-                      ))}
-                    </div>
+                  {roadmap && <p className="mt-2 text-sm font-medium text-[--text-primary] sm:text-base">{roadmap}</p>}
 
-                    <div className="relative flex items-center justify-center">
+                  <div className="mb-3 mt-4 flex flex-wrap items-end gap-x-4 gap-y-3">
+                    <ul className="flex flex-[1_1_100%] flex-wrap gap-1.5 sm:flex-[1_1_22rem]">
+                      {iconLists.map((icon) => (
+                        <li key={icon} className="flex items-center gap-1.5 rounded-lg border border-[--border-medium] bg-[--surface-card] px-2 py-1 text-xs font-medium text-[--text-primary] sm:text-[13px]">
+                          <Image
+                            width={16}
+                            height={16}
+                            src={icon}
+                            alt=""
+                            unoptimized
+                            className={cn('size-4 shrink-0', whiteIcons.includes(icon) && 'invert dark:invert-0')}
+                          />
+                          {deriveTechName(icon)}
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="relative ml-auto flex shrink-0 items-center justify-center">
                       {mappedSourceOptions.length > 0 ? (
                         <div className="relative">
                           <button

@@ -10,7 +10,6 @@
         "title": "Ich arbeite remote und arbeite effektiv mit Teams über verschiedene Zeitzonen hinweg zusammen."
       },
       "stack": {
-        "label": "Tools für System Engineering",
         "title": "Kern-Tech-Stack"
       },
       "languages": {
@@ -28,21 +27,19 @@
     },
     "copyMyEmail": "E-Mail kopieren",
     "emailCopied": "E-Mail kopiert!",
-    "categories": {
-      "language": "Sprache",
-      "backend": "Backend",
-      "frontend": "Frontend",
-      "mobile": "Mobile",
-      "state": "State",
-      "styling": "Styling",
-      "data": "Daten",
-      "caching": "Caching",
-      "devops": "DevOps",
-      "cicd": "CI/CD",
-      "messaging": "Messaging",
-      "api": "API",
-      "realtime": "Realtime",
-      "engineering": "Engineering"
+    "stackSections": {
+      "ai": "KI-Integrationen",
+      "fullStack": "Full-Stack-Entwicklung"
+    },
+    "stackGroups": {
+      "models": "Modelle & APIs",
+      "agents": "Agenten & MCP",
+      "retrieval": "RAG & Suche",
+      "evaluation": "Evaluierung & Observability",
+      "backend": "Sprachen & Backend",
+      "webMobile": "Web & Mobile",
+      "data": "Daten & Messaging",
+      "delivery": "DevOps & Cloud"
     }
   }
 }

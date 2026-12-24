@@ -10,7 +10,6 @@
                 "title": "Работя дистанционно и си сътруднича ефективно с екипи в различни часови зони."
             },
             "stack": {
-                "label": "Инструменти за системно инженерство",
                 "title": "Основен технологичен стек"
             },
             "languages": {
@@ -28,21 +27,19 @@
         },
         "copyMyEmail": "Копирай имейла ми",
         "emailCopied": "Имейлът е копиран!",
-        "categories": {
-            "language": "Език",
-            "backend": "Backend",
-            "frontend": "Frontend",
-            "mobile": "Mobile",
-            "state": "State",
-            "styling": "Styling",
-            "data": "Данни",
-            "caching": "Кеширане",
-            "devops": "DevOps",
-            "cicd": "CI/CD",
-            "messaging": "Съобщения",
-            "api": "API",
-            "realtime": "Реално време",
-            "engineering": "Инженеринг"
+        "stackSections": {
+            "ai": "AI интеграции",
+            "fullStack": "Full-stack разработка"
+        },
+        "stackGroups": {
+            "models": "Модели и API",
+            "agents": "Агенти и MCP",
+            "retrieval": "RAG и търсене",
+            "evaluation": "Оценяване и наблюдаемост",
+            "backend": "Езици и бекенд",
+            "webMobile": "Уеб и мобилни приложения",
+            "data": "Данни и съобщения",
+            "delivery": "DevOps и облак"
         }
     }
 }

@@ -26,7 +26,7 @@ export const SECTION_ANCHORS: Record<SectionId, string> = {
   contact: '#contact'
 };
 
-export const PROJECT_IDS = ['book-portfolio', 'rix-logger', 'ticketing', 'pharmacy-api'] as const;
+export const PROJECT_IDS = ['crownmere', 'book-portfolio', 'rix-logger', 'pharmacy-api', 'ticketing'] as const;
 export const EXPERIENCE_IDS = ['artadian', 'silinexx', 'wnet'] as const;
 /** The four groups of `techStack` in data/index.ts: stack1 -> core, stack2 -> frontend, stack3 -> data, stack4 -> delivery. */
 export const STACK_IDS = ['core', 'frontend', 'data', 'delivery'] as const;

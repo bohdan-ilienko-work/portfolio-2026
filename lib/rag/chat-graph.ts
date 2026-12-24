@@ -11,6 +11,7 @@ import type { ChatRequest, ChatStreamEvent } from '@/lib/chat/protocol';
 import { createMetaSplitter, parseChatMeta } from './chat-meta';
 import { buildChatMessages } from './chat-prompt';
 import { createChatModel } from './chat-model';
+import { matchProjectIds, projectDocuments } from './project-knowledge';
 
 type ChatHistoryMessage = {
   role: 'user' | 'assistant';
@@ -130,7 +131,7 @@ const buildRetriever = async () => {
   });
 
   const embeddings = new OpenAIEmbeddings({ model: 'text-embedding-3-small' });
-  const store = await MemoryVectorStore.fromDocuments(docsWithChunk, embeddings);
+  const store = await MemoryVectorStore.fromDocuments([...docsWithChunk, ...projectDocuments], embeddings);
 
   return store.asRetriever(6);
 };
@@ -161,7 +162,9 @@ const retrieveNode = async (state: typeof ChatState.State) => {
       ? await retriever.invoke(retrievalQuery)
       : [];
 
-  const mergedDocs = [...docsFromQuestion, ...docsFromScenarioQuery];
+  const projectIds = matchProjectIds(state);
+  const focused = projectDocuments.filter((doc) => projectIds.includes(doc.metadata.projectId));
+  const mergedDocs = [...focused, ...docsFromQuestion, ...docsFromScenarioQuery];
   const uniqueDocs = mergedDocs.filter((doc, index, self) => {
     const key = `${doc.metadata.source ?? 'unknown'}:${doc.metadata.chunk ?? -1}`;
     return (
@@ -204,6 +207,7 @@ const generateNode = async (state: typeof ChatState.State) => {
     'Never use these misspellings: "Иленко", "Илиенко".',
     'Answer only using the provided context.',
     'If information is missing, clearly say that the data is not in the knowledge base yet.',
+    'Keep planned project features separate from current functionality. If asked to list the portfolio projects, include every project found in the site project sources in the order they appear.',
     'Keep answers concise and factual.',
     '',
     'Conversation history:',
@@ -268,7 +272,7 @@ type KnowledgeSection = {
 };
 
 const SITE_MESSAGES_DIR = path.join(process.cwd(), 'messages', 'en');
-const SITE_MESSAGE_FILES = ['projects.json', 'experience.json', 'testimonials.json', 'common.json', 'cv.json'];
+const SITE_MESSAGE_FILES = ['experience.json', 'testimonials.json', 'common.json', 'cv.json'];
 
 const CHUNK_CHARS = 900;
 const CONTEXT_DOCS = 8;
@@ -419,7 +423,7 @@ const readRagSections = async () => {
 
 // What the page itself says, so the assistant and the site never disagree about wording, dates or project names.
 const readSiteSections = async () => {
-  const [projects, experience, testimonials, common, cv] = await Promise.all(
+  const [experience, testimonials, common, cv] = await Promise.all(
     SITE_MESSAGE_FILES.map(async (file) => {
       try {
         return JSON.parse(await fs.readFile(path.join(SITE_MESSAGES_DIR, file), 'utf8')) as unknown;
@@ -430,19 +434,11 @@ const readSiteSections = async () => {
     })
   );
 
-  // One section per area of the page, not per item: the CV files already describe every job and project on their
-  // own, and near-identical entries would crowd the few context slots.
+  // Keep the remaining site copy grouped by page section. Projects have their own documents.
   const sections: KnowledgeSection[] = [];
   const add = (area: string, lines: string[]) => {
     if (lines.length) sections.push({ source: `site:${area.toLowerCase()}`, label: `Site › ${area}`, body: lines.join('\n') });
   };
-
-  add(
-    'Projects',
-    recordsOf(at(projects, 'projects', 'items'))
-      .filter((item) => textOf(item.title))
-      .map((item) => `Project: ${textOf(item.title)}. ${textOf(item.description)}`)
-  );
 
   add(
     'Experience',
@@ -499,13 +495,13 @@ const packLines = (lines: string[]) => {
   return pieces;
 };
 
-type ChatIndex = { store: MemoryVectorStore; pinned: Document[] };
+type ChatIndex = { store: MemoryVectorStore; pinned: Document[]; projects: Document[] };
 
 let chatIndexCache: { signature: string; promise: Promise<ChatIndex> } | null = null;
 
 const getChatKnowledgeSignature = async () => {
   const siteStamps = await Promise.all(
-    SITE_MESSAGE_FILES.map(async (file) => {
+    [...SITE_MESSAGE_FILES, 'projects.json'].map(async (file) => {
       try {
         return `${file}:${(await fs.stat(path.join(SITE_MESSAGES_DIR, file))).mtimeMs}`;
       } catch {
@@ -522,9 +518,16 @@ const buildChatIndex = async (): Promise<ChatIndex> => {
   const startedAt = Date.now();
   const sections = [...(await readRagSections()), ...(await readSiteSections())];
 
-  const docs = sections
-    .flatMap(({ source, label, body, pinned }) => packLines(body.split('\n')).map((piece) => ({ source, label, piece, pinned: Boolean(pinned) })))
-    .map(({ source, label, piece, pinned }, chunk) => new Document({ pageContent: `${label}\n${piece}`, metadata: { source, label, chunk, pinned } }));
+  const chunks = sections
+    .filter(({ label }) => !label.startsWith('CV data › projects') && !label.startsWith('CV profile › Selected projects'))
+    .flatMap(({ source, label, body, pinned }) => packLines(body.split('\n')).map((piece) => ({
+      pageContent: `${label}\n${piece}`,
+      metadata: { source, label, pinned: Boolean(pinned) }
+    })));
+  const docs = [...chunks, ...projectDocuments].map(({ pageContent, metadata }, chunk) => new Document({
+    pageContent,
+    metadata: { ...metadata, chunk }
+  }));
 
   const embeddings = new OpenAIEmbeddings({
     model: 'text-embedding-3-small',
@@ -535,7 +538,11 @@ const buildChatIndex = async (): Promise<ChatIndex> => {
 
   console.info(`[chat] knowledge index built: ${docs.length} chunks in ${Date.now() - startedAt}ms`);
 
-  return { store, pinned: docs.filter((doc) => doc.metadata.pinned) };
+  return {
+    store,
+    pinned: docs.filter(({ metadata }) => 'pinned' in metadata && metadata.pinned),
+    projects: docs.filter(({ metadata }) => 'projectId' in metadata)
+  };
 };
 
 const getChatIndex = async () => {
@@ -571,7 +578,7 @@ const retrieveChatContext = async ({
   scenario: ChatScenarioContext | null;
   history: ChatHistoryMessage[];
 }) => {
-  const { store, pinned } = await getChatIndex();
+  const { store, pinned, projects } = await getChatIndex();
 
   const queries = [question];
   const scenarioQuery = [scenario?.categoryLabel, scenario?.topicLabel, question].filter(Boolean).join('\n');
@@ -594,15 +601,17 @@ const retrieveChatContext = async ({
     });
   }
 
+  const projectIds = matchProjectIds({ question, scenario, history });
+  const focused = projects.filter((doc) => projectIds.includes(doc.metadata.projectId));
+  const reserved = new Set([...focused, ...pinned].map((doc) => doc.metadata.chunk));
+
   const top = [...fused.values()]
     .sort((a, b) => b.score - a.score)
-    .slice(0, CONTEXT_DOCS)
-    .map((entry) => entry.doc);
+    .filter(({ doc }) => !reserved.has(doc.metadata.chunk))
+    .slice(0, Math.max(0, CONTEXT_DOCS - focused.length - pinned.length))
+    .map(({ doc }) => doc);
 
-  // Pinned passages take the last slots when the search did not bring them in on its own.
-  const missing = pinned.filter((doc) => !top.some((candidate) => candidate.metadata.chunk === doc.metadata.chunk));
-
-  return [...top.slice(0, CONTEXT_DOCS - missing.length), ...missing];
+  return [...focused, ...top, ...pinned].slice(0, CONTEXT_DOCS);
 };
 
 const ChatRetrievalState = Annotation.Root({

@@ -8,19 +8,17 @@ import {
   CHAT_LIMITS,
   EXPERIENCE_IDS,
   META_DELIMITER,
-  PROJECT_IDS,
   SECTION_IDS,
   STACK_IDS,
   type ChatHistoryEntry,
   type ChatScenario,
   type ExperienceId,
-  type ProjectId,
   type SectionId,
   type StackId
 } from '@/lib/chat/protocol';
 import cvMessages from '@/messages/en/cv.json';
 import experienceMessages from '@/messages/en/experience.json';
-import projectsMessages from '@/messages/en/projects.json';
+import { portfolioProjects } from './project-knowledge';
 
 const HISTORY_TURNS = 6;
 const HISTORY_ENTRY_CHARS = 700;
@@ -39,13 +37,6 @@ const LOCALE_NAMES: Record<string, string> = {
 const LOCALE_NAME_SPELLING: Partial<Record<string, string>> = { ru: 'Богдан Ильенко', uk: 'Богдан Ільєнко' };
 
 // Card tokens are described from the site's own data so the list the model sees never drifts from what the cards render.
-const PROJECT_KEYS = {
-  'book-portfolio': 'bookPortfolio',
-  'rix-logger': 'rixLogger',
-  ticketing: 'ticketing',
-  'pharmacy-api': 'pharmacyApi'
-} as const satisfies Record<ProjectId, keyof typeof projectsMessages.projects.items>;
-
 const EXPERIENCE_KEYS = {
   artadian: 'artadian',
   silinexx: 'silinexx',
@@ -64,14 +55,14 @@ const SECTION_DESCRIPTIONS: Record<SectionId, string> = {
   experience: 'the three jobs: ARTADIAN GAMING LLP, Silinexx, Wnet',
   education: 'university degree and course certificate',
   cv: 'the resume file',
-  projects: 'the four projects',
+  projects: 'the projects featured on the portfolio',
   highlights: 'the key engineering highlights text',
   approach: 'how he works: architecture and plan, quality, testing, deployment, mobile and ops',
   contact: 'contact details, availability, the request form'
 };
 
 const cardTokenLines = () => [
-  ...PROJECT_IDS.map((id) => `- project:${id} = ${projectsMessages.projects.items[PROJECT_KEYS[id]].title}`),
+  ...portfolioProjects.map(({ id, title }) => `- project:${id} = ${title}`),
   ...EXPERIENCE_IDS.map((id) => `- experience:${id} = ${experienceMessages.experience.items[EXPERIENCE_KEYS[id]].title.split(', ')[1]}`),
   ...STACK_IDS.map((id) => `- stack:${id} = ${techStack[STACK_KEYS[id]].map((tech) => tech.name).join(', ')}`),
   '- contact = his email, Telegram, LinkedIn and GitHub, plus a short request form that reaches him on Telegram',
@@ -108,21 +99,18 @@ const skillLines = () => {
   ];
 };
 
-// Availability, languages, education and the four projects are short and asked about constantly, and a long or vague
+// Availability, languages, education and projects are short and asked about constantly, and a long or vague
 // question ("payment systems?" inside a 900-character message) can pull the wrong passages. The degree comes from the
 // page texts, not from data/rag: the CV file says "Computer Science", the page and the diploma say "Software Engineering".
 const factLines = () => {
-  const { person, projects, languages } = cvData;
+  const { person, languages } = cvData;
   const { bachelor, udemy } = cvMessages.cv.education.items;
 
   return [
     `${person.availability}. Remote and distributed collaboration. Time zone ${person.primaryTimezone}, hours can shift by ${person.timezoneFlexibility}.`,
     `Languages: ${languages.map((language) => `${language.name} (${language.level.toLowerCase()})`).join(', ')}`,
     `Education: ${bachelor.degree}, ${bachelor.institution}, ${bachelor.period}, and a ${udemy.degree.toLowerCase()} (${udemy.institution} certificate). The degree is Software Engineering, whatever another passage says.`,
-    ...projects.map(
-      (project) =>
-        `${project.name}${project.period ? ` (${project.period})` : ''}: ${project.summary}${project.technologies ? `. Tech: ${project.technologies.join(', ')}` : ''}`
-    )
+    ...portfolioProjects.map(({ title, facts }) => `${title}\n${facts}`)
   ];
 };
 
@@ -133,6 +121,7 @@ const FOLLOW_UP_MENU = [
   'What does he do at ARTADIAN?',
   'What did he do at Silinexx?',
   'What did he do at Wnet?',
+  'What is Crownmere?',
   'What is Rix Logger?',
   'What is Ticketing?',
   'What is Pharmacy API?',
@@ -203,7 +192,8 @@ HOW TO ANSWER
 - Lead with the answer. A real question gets 3 or 4 sentences, about 45 to 90 words; several questions in one message may go to 130. Only a greeting, thanks or a refusal is one short sentence, and a yes/no question still gets the fact that qualifies it (scope, time zone, since when). No preamble ("Great question", "Sure"), no restating the question, no closing offer ("let me know", "happy to help"), no apology.
 - Be specific. Use the company, project, technology and date names from the context, and every relevant detail there before saying something is missing. For a job give the role and when it started (and ended). Numbers only if the context has them: quote "3.5 years" as stated, never work out durations. Write ranges in words ("from March 2024 to September 2025").
 - State facts as facts: never attribute them to a source ("it says", "is described as", "the available details", "doesn't specify", "указано", "по данным"), never rate his skill (expert, strong, senior, "familiar with"). A level is quoted as the context words it, never answered with yes or no: to "Is he fluent in English?" say that his English is at working level, enough for daily team communication, and that Ukrainian is fluent. Keep a grammatical subject, "he" or "Bohdan".
-- Stack: open with TypeScript, his main language, then cover every layer he works in (backend, web, mobile, data, delivery) with the two or three main tools per layer and where he uses them (his current job or a project), not a flat list. One bare technology ("Kubernetes"): how and where he uses it (job or project) and what it sits next to in his toolkit. His CV lists mobile skills but names no mobile app: never present Rix Logger (a Telegram mini app) or Book Portfolio (a responsive web template) as mobile apps.
+- Stack: open with TypeScript, his main language, then cover every layer he works in (backend, web, mobile, data, delivery) with the two or three main tools per layer and where he uses them (his current job or a project), not a flat list. One bare technology ("Kubernetes"): how and where he uses it (job or project) and what it sits next to in his toolkit. Crownmere targets iOS and Android through Capacitor, as well as web. Rix Logger is a Telegram mini app and Book Portfolio is a responsive web template.
+- Projects: when asked to list his projects, mention all five featured projects in portfolio order. For a question about a specific project or its repository, attach its project card. Keep planned features separate from what exists. For Crownmere, the current game is offline single-player; co-op and online matches are plans, with no announced date. Do not equate development with OpenAI Codex to an in-game AI feature or to the game's reference guide.
 - Pitch questions (why hire him, strengths, "why not someone more experienced"): open with a proof, never with a general statement ("experience alone doesn't show..."): three concrete proofs, each tied to a company or project, no adjectives about him.
 - Several questions in one message: one clause per part, in the order asked, then one sentence for what you don't have ("I don't have X or Y, so ask him through the contact card") and the contact card. Something close counts as an answer, so never say you have nothing on a topic the context partly covers: the Ticketing project with its card-payment flow answers a payments question, his time zone and shift range answer a time-overlap question, Kubernetes and AWS EKS answer a cloud question. No verdicts on whether he fits a role or whether a gap would be a problem: give what he has and lacks.
 - Never invent. If the context lacks the answer, say what you do know in one sentence, then plainly what you don't ("I don't have his rates", "Rust isn't on his skills list"; Russian "У меня нет данных о ...", Ukrainian "У мене немає даних про ...") and send them to Bohdan: intent "contact", cards ["contact"]. Never guess salary or rates, private life, exact availability or start dates, whether he would leave or keep his current job (state his availability exactly as worded), a preferred contact channel, team size, clients, or what an employer thought of him. Never mention "the context", "passages", "the profile" or "the knowledge base".
@@ -240,7 +230,7 @@ Always write the META line, even for refusals (empty arrays then). It is read by
 SKILLS (everything his CV names; a technology that is neither here nor in the context is not on his list)
 ${skillLines().join('\n')}
 
-FACTS (always true, they win over any passage; the projects are the four project cards)
+FACTS (always true, they win over any passage)
 ${factLines().join('\n')}
 
 EXAMPLES (tone and shape only; every fact you state comes from the context)

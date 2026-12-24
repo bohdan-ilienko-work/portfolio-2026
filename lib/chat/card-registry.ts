@@ -16,7 +16,6 @@ export type ProjectCardData = {
   titleKey: string;
   descriptionKey: string;
   image: string;
-  imagePosition: 'top' | 'center';
   tech: string[];
   /** Live link. `labelKey` (a `projects` key) is set when the project has its own wording, e.g. "Open Bot". */
   live: { href: string; labelKey: string | null } | null;
@@ -24,6 +23,7 @@ export type ProjectCardData = {
 };
 
 const PROJECT_TITLE_KEYS: Record<ProjectId, string> = {
+  crownmere: 'items.crownmere.title',
   'book-portfolio': 'items.bookPortfolio.title',
   'rix-logger': 'items.rixLogger.title',
   ticketing: 'items.ticketing.title',
@@ -42,7 +42,14 @@ const EXTRA_TECH_NAMES: Record<string, string> = {
   html5: 'HTML5',
   jsonwebtokens: 'JWT',
   microsoftsqlserver: 'MS SQL',
-  swagger: 'Swagger'
+  swagger: 'Swagger',
+  babylonjs: 'Babylon.js',
+  webgl: 'WebGL 2',
+  capacitor: 'Capacitor',
+  codex: 'Codex (ChatGPT)',
+  telegram: 'Telegram Bot API',
+  leaflet: 'Leaflet',
+  typeorm: 'TypeORM'
 };
 
 export const iconSlug = (iconUrl: string): string | null => {
@@ -103,9 +110,8 @@ export const resolveProject = (id: ProjectId): ProjectCardData | null => {
     titleKey: project.titleKey,
     descriptionKey: project.desKey,
     image: project.img,
-    imagePosition: 'imgPosition' in project && project.imgPosition === 'top' ? 'top' : 'center',
     tech: uniqueTechNames(project.iconLists),
-    // Two of the projects only have a repository: it is their "link" too, so it is offered once, as the source.
+    // Repository-only projects use the same URL for both fields. Offer that link once, as the source.
     live: liveHref && liveHref !== sourceHref ? { href: liveHref, labelKey: visit?.labelKey ?? null } : null,
     source: sourceHref ? { href: sourceHref } : null
   };

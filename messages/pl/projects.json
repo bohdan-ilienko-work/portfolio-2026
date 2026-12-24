@@ -6,13 +6,18 @@
     "sourceCode": "Kod źródłowy",
     "sourceSelection": "Wybór repozytorium",
     "items": {
+      "crownmere": {
+        "title": "Crownmere",
+        "description": "Jednoosobowa strategia offline działająca w przeglądarce oraz na iOS i Androidzie. Obejmuje symulowaną kampanię, dyplomację, handel i bitwy w czasie rzeczywistym.",
+        "roadmap": "W planach są kampania kooperacyjna i mecze online z innymi graczami."
+      },
       "bookPortfolio": {
         "title": "Book Portfolio",
         "description": "Szablon portfolio w React w formie książki, z obsługą mobile i i18n."
       },
       "rixLogger": {
         "title": "Rix Logger",
-        "description": "Bot Telegram + miniaplikacja do opieki nad zwierzętami: spacery z GPS, karmienie, waga, notatki i role wielu użytkowników."
+        "description": "Bot w Telegramie do opieki nad zwierzętami."
       },
       "ticketing": {
         "title": "Ticketing",
@@ -20,7 +25,7 @@
       },
       "pharmacyApi": {
         "title": "Pharmacy API",
-        "description": "API NestJS z MS SQL, JWT i dokumentacją Swagger dla raportowania aptecznego."
+        "description": "API do ewidencji leków i raportów sprzedaży."
       }
     },
     "labels": {

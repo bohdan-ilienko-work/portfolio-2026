@@ -106,7 +106,9 @@ export const getLocalizedProjectsForJsonLd = (
 ): LocalizedProject[] =>
   projects.map((project) => ({
     name: translate(project.titleKey),
-    description: translate(project.desKey),
+    description: [translate(project.desKey), 'roadmapKey' in project ? translate(project.roadmapKey) : '']
+      .filter(Boolean)
+      .join(' '),
     url: project.link,
     image: project.img ? `${siteUrl}${project.img}` : undefined
   }));

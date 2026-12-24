@@ -10,7 +10,6 @@
         "title": "Remote engineer who collaborates effectively with teams across time zones."
       },
       "stack": {
-        "label": "Systems engineering tools",
         "title": "Core tech stack"
       },
       "languages": {
@@ -28,21 +27,19 @@
     },
     "copyMyEmail": "Copy my email",
     "emailCopied": "Email copied!",
-    "categories": {
-      "language": "Language",
-      "backend": "Backend",
-      "frontend": "Frontend",
-      "mobile": "Mobile",
-      "state": "State",
-      "styling": "Styling",
-      "data": "Data",
-      "caching": "Caching",
-      "devops": "DevOps",
-      "cicd": "CI/CD",
-      "messaging": "Messaging",
-      "api": "API",
-      "realtime": "Realtime",
-      "engineering": "Engineering"
+    "stackSections": {
+      "ai": "AI integrations",
+      "fullStack": "Full-stack engineering"
+    },
+    "stackGroups": {
+      "models": "Models & APIs",
+      "agents": "Agents & MCP",
+      "retrieval": "RAG & retrieval",
+      "evaluation": "Evaluation & observability",
+      "backend": "Languages & backend",
+      "webMobile": "Web & mobile",
+      "data": "Data & messaging",
+      "delivery": "DevOps & cloud"
     }
   }
 }

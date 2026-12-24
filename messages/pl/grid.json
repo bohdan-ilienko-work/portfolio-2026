@@ -10,7 +10,6 @@
         "title": "Pracuję zdalnie i skutecznie współpracuję z zespołami w różnych strefach czasowych."
       },
       "stack": {
-        "label": "Narzędzia inżynierii systemowej",
         "title": "Główny stack technologiczny"
       },
       "languages": {
@@ -28,21 +27,19 @@
     },
     "copyMyEmail": "Skopiuj mój e-mail",
     "emailCopied": "E-mail skopiowany!",
-    "categories": {
-      "language": "Język",
-      "backend": "Backend",
-      "frontend": "Frontend",
-      "mobile": "Mobile",
-      "state": "Stan",
-      "styling": "Styling",
-      "data": "Dane",
-      "caching": "Cache",
-      "devops": "DevOps",
-      "cicd": "CI/CD",
-      "messaging": "Messaging",
-      "api": "API",
-      "realtime": "Realtime",
-      "engineering": "Inżynieria"
+    "stackSections": {
+      "ai": "Integracje AI",
+      "fullStack": "Rozwój full-stack"
+    },
+    "stackGroups": {
+      "models": "Modele i API",
+      "agents": "Agenci i MCP",
+      "retrieval": "RAG i wyszukiwanie",
+      "evaluation": "Ewaluacja i obserwowalność",
+      "backend": "Języki i backend",
+      "webMobile": "Web i aplikacje mobilne",
+      "data": "Dane i komunikaty",
+      "delivery": "DevOps i chmura"
     }
   }
 }

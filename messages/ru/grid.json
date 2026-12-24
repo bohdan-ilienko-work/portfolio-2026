@@ -10,7 +10,6 @@
         "title": "Работаю удаленно и эффективно взаимодействую с командами в разных часовых поясах."
       },
       "stack": {
-        "label": "Инструменты системной инженерии",
         "title": "Ключевой технический стек"
       },
       "languages": {
@@ -28,21 +27,19 @@
     },
     "copyMyEmail": "Скопировать email",
     "emailCopied": "Email скопирован!",
-    "categories": {
-      "language": "Язык",
-      "backend": "Бэкенд",
-      "frontend": "Фронтенд",
-      "mobile": "Мобайл",
-      "state": "Состояние",
-      "styling": "Стилизация",
-      "data": "Данные",
-      "caching": "Кеширование",
-      "devops": "DevOps",
-      "cicd": "CI/CD",
-      "messaging": "Обмен сообщениями",
-      "api": "API",
-      "realtime": "Реальное время",
-      "engineering": "Инженерия"
+    "stackSections": {
+      "ai": "AI-интеграции",
+      "fullStack": "Фулстек-разработка"
+    },
+    "stackGroups": {
+      "models": "Модели и API",
+      "agents": "Агенты и MCP",
+      "retrieval": "RAG и поиск",
+      "evaluation": "Оценка и наблюдаемость",
+      "backend": "Языки и бэкенд",
+      "webMobile": "Веб и мобильная разработка",
+      "data": "Данные и обмен сообщениями",
+      "delivery": "DevOps и облако"
     }
   }
 }

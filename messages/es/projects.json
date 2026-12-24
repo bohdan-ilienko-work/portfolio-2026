@@ -6,13 +6,18 @@
     "sourceCode": "Código fuente",
     "sourceSelection": "Selección de repositorio",
     "items": {
+      "crownmere": {
+        "title": "Crownmere",
+        "description": "Juego de estrategia sin conexión para un jugador, diseñado para navegador, iOS y Android. Incluye una campaña simulada, diplomacia, comercio y batallas en tiempo real.",
+        "roadmap": "Está previsto añadir una campaña cooperativa y partidas en línea contra otros jugadores."
+      },
       "bookPortfolio": {
         "title": "Book Portfolio",
         "description": "Plantilla de portfolio en React con formato de libro, soporte mobile e i18n."
       },
       "rixLogger": {
         "title": "Rix Logger",
-        "description": "Bot de Telegram + miniapp para cuidado de mascotas: paseos con GPS, alimentación, peso, notas y roles multiusuario."
+        "description": "Bot de Telegram para el cuidado de mascotas."
       },
       "ticketing": {
         "title": "Ticketing",
@@ -20,7 +25,7 @@
       },
       "pharmacyApi": {
         "title": "Pharmacy API",
-        "description": "API en NestJS con MS SQL, auth JWT y documentación Swagger para reporting farmacéutico."
+        "description": "API de inventario y ventas para farmacias."
       }
     },
     "labels": {

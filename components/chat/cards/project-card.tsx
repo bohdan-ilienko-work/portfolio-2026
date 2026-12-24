@@ -31,7 +31,7 @@ export const ProjectCard = ({ data }: ProjectCardProps) => {
             alt=""
             fill
             sizes="56px"
-            className={cn('object-cover', data.imagePosition === 'top' ? 'object-top' : 'object-center')}
+            className="object-cover"
           />
         </div>
 

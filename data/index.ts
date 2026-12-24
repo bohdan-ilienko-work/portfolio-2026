@@ -34,11 +34,9 @@ export const gridItems = [
   },
   {
     id: 3,
-    titleKey: 'items.stack.title',
-    descriptionKey: 'items.stack.label',
-    className: 'lg:col-span-5 md:col-span-5 md:row-span-3 lg:min-h-[30rem]',
+    className: 'md:col-span-5 md:row-span-3',
     imgClassName: '',
-    titleClassName: 'justify-between',
+    titleClassName: 'min-w-0',
     img: '',
     spareImg: ''
   },
@@ -76,6 +74,27 @@ export const gridItems = [
 
 export const projects = [
   {
+    id: 5,
+    titleKey: 'items.crownmere.title',
+    desKey: 'items.crownmere.description',
+    roadmapKey: 'items.crownmere.roadmap',
+    img: '/crownmere-aso.webp',
+    centerCover: true,
+    iconLists: [
+      '/tech-icons/babylonjs.svg',
+      '/tech-icons/webgl.svg',
+      '/tech-icons/capacitor.svg',
+      '/tech-icons/typescript.svg',
+      '/tech-icons/react.svg',
+      '/tech-icons/vitejs.svg',
+      '/tech-icons/codex.svg'
+    ],
+    link: 'https://github.com/bohdan-ilienko-work/crownmere',
+    visitLinks: [],
+    sourceCode: 'https://github.com/bohdan-ilienko-work/crownmere',
+    sourceOptions: []
+  },
+  {
     id: 1,
     titleKey: 'items.bookPortfolio.title',
     desKey: 'items.bookPortfolio.description',
@@ -96,13 +115,15 @@ export const projects = [
     id: 2,
     titleKey: 'items.rixLogger.title',
     desKey: 'items.rixLogger.description',
-    img: '/p3.jpg',
-    imgPosition: 'top',
+    img: '/rix-logger-cover.webp',
+    centerCover: true,
     iconLists: [
+      '/tech-icons/telegram.svg',
       '/tech-icons/react.svg',
       '/tech-icons/typescript.svg',
       '/tech-icons/nestjs.svg',
       '/tech-icons/postgresql.svg',
+      '/tech-icons/leaflet.svg',
       '/tech-icons/docker.svg'
     ],
     link: 'https://t.me/rix_logger_bot',
@@ -125,10 +146,31 @@ export const projects = [
     ]
   },
   {
+    id: 4,
+    titleKey: 'items.pharmacyApi.title',
+    desKey: 'items.pharmacyApi.description',
+    img: '/pharmacy-api-cover.webp',
+    centerCover: true,
+    iconLists: [
+      '/tech-icons/nestjs.svg',
+      '/tech-icons/typescript.svg',
+      '/tech-icons/nodejs.svg',
+      '/tech-icons/microsoftsqlserver.svg',
+      '/tech-icons/typeorm.svg',
+      '/tech-icons/jsonwebtokens.svg',
+      '/tech-icons/swagger.svg'
+    ],
+    link: 'https://github.com/NureBohdanIlienko/apteka-api',
+    visitLinks: [],
+    sourceCode: 'https://github.com/NureBohdanIlienko/apteka-api',
+    sourceOptions: []
+  },
+  {
     id: 3,
     titleKey: 'items.ticketing.title',
     desKey: 'items.ticketing.description',
-    img: '/p2.jpg',
+    img: '/ticketing-preview.webp',
+    centerCover: true,
     iconLists: [
       '/tech-icons/nodejs.svg',
       '/tech-icons/typescript.svg',
@@ -140,23 +182,6 @@ export const projects = [
     link: 'https://github.com/NureBohdanIlienko/ticketing/tree/master',
     visitLinks: [],
     sourceCode: 'https://github.com/NureBohdanIlienko/ticketing/tree/master',
-    sourceOptions: []
-  },
-  {
-    id: 4,
-    titleKey: 'items.pharmacyApi.title',
-    desKey: 'items.pharmacyApi.description',
-    img: '/p4.jpg',
-    iconLists: [
-      '/tech-icons/nestjs.svg',
-      '/tech-icons/nodejs.svg',
-      '/tech-icons/microsoftsqlserver.svg',
-      '/tech-icons/jsonwebtokens.svg',
-      '/tech-icons/swagger.svg'
-    ],
-    link: 'https://github.com/NureBohdanIlienko/apteka-api',
-    visitLinks: [],
-    sourceCode: 'https://github.com/NureBohdanIlienko/apteka-api',
     sourceOptions: []
   }
 ] as const;

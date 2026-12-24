@@ -10,7 +10,6 @@
         "title": "Trabajo en remoto y colaboro eficazmente con equipos en distintas zonas horarias."
       },
       "stack": {
-        "label": "Herramientas de ingeniería de sistemas",
         "title": "Stack tecnológico principal"
       },
       "languages": {
@@ -28,21 +27,19 @@
     },
     "copyMyEmail": "Copiar mi email",
     "emailCopied": "¡Email copiado!",
-    "categories": {
-      "language": "Lenguaje",
-      "backend": "Backend",
-      "frontend": "Frontend",
-      "mobile": "Mobile",
-      "state": "Estado",
-      "styling": "Estilos",
-      "data": "Datos",
-      "caching": "Caché",
-      "devops": "DevOps",
-      "cicd": "CI/CD",
-      "messaging": "Mensajería",
-      "api": "API",
-      "realtime": "Tiempo real",
-      "engineering": "Ingeniería"
+    "stackSections": {
+      "ai": "Integraciones de IA",
+      "fullStack": "Desarrollo full-stack"
+    },
+    "stackGroups": {
+      "models": "Modelos y API",
+      "agents": "Agentes y MCP",
+      "retrieval": "RAG y búsqueda",
+      "evaluation": "Evaluación y observabilidad",
+      "backend": "Lenguajes y backend",
+      "webMobile": "Web y móvil",
+      "data": "Datos y mensajería",
+      "delivery": "DevOps y nube"
     }
   }
 }

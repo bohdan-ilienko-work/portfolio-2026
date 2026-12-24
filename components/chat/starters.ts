@@ -44,10 +44,11 @@ const strengths: Starter = { id: 'strengths', labelKey: 'aboutStrengths', icon: 
 const roleFit: Starter = { id: 'roleFit', labelKey: 'aboutRoleFit', icon: LuPuzzle };
 
 const projects: Starter = { id: 'projects', labelKey: 'projects', icon: LuFolderOpen };
+const crownmere: Starter = { id: 'crownmere', labelKey: 'projectCrownmere', icon: LuGamepad2 };
 const bookPortfolio: Starter = { id: 'bookPortfolio', labelKey: 'projectBookPortfolio', icon: LuBookOpen };
 const rixLogger: Starter = { id: 'rixLogger', labelKey: 'projectRixLogger', icon: LuSmartphone };
-const ticketing: Starter = { id: 'ticketing', labelKey: 'projectTicketing', icon: LuTicket };
 const pharmacyApi: Starter = { id: 'pharmacyApi', labelKey: 'projectPharmacyApi', icon: LuPill };
+const ticketing: Starter = { id: 'ticketing', labelKey: 'projectTicketing', icon: LuTicket };
 
 const tech: Starter = { id: 'tech', labelKey: 'tech', icon: LuLayers };
 const frontend: Starter = { id: 'frontend', labelKey: 'techFrontend', icon: LuMonitor };
@@ -72,7 +73,7 @@ const resumeDownload: Starter = { id: 'resumeDownload', labelKey: 'resumeDownloa
 export const STARTERS: Record<StarterTab, Starter[]> = {
   popular: [tech, projects, experience, availability, resumeDownload, contact],
   about: [focus, english, strengths, roleFit],
-  projects: [projects, bookPortfolio, rixLogger, ticketing, pharmacyApi],
+  projects: [projects, crownmere, bookPortfolio, rixLogger, pharmacyApi, ticketing],
   tech: [tech, frontend, backend, mobile, ai, devops],
   experience: [experience, artadian, silinexx, wnet, growth],
   contact: [contact, hiring, timezone, availability, resumeDownload]
