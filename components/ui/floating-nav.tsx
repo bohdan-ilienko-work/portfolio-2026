@@ -128,7 +128,7 @@ export const FloatingNav = ({ navItems, className }: FloatingNavProps) => {
         </button>
 
         <div className="min-w-0 flex-1">
-          <LanguageSwitcher />
+          <LanguageSwitcher onOpen={() => setIsMobileMenuOpen(false)} />
         </div>
 
         <div className="hidden md:block">
