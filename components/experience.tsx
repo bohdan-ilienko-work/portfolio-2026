@@ -1,8 +1,13 @@
 import {useTranslations} from 'next-intl';
 import Image from 'next/image';
 
+import {WorkActivity} from '@/components/card-activity';
 import {Button} from '@/components/ui/moving-borders';
 import {workExperience} from '@/data';
+
+import styles from './card-activity.module.css';
+
+const workActivityById = {1: 'artadian', 2: 'silinexx', 3: 'wnet'} as const;
 
 export const Experience = () => {
   const t = useTranslations('experience');
@@ -18,17 +23,17 @@ export const Experience = () => {
           <Button
             key={experience.id}
             borderRadius="1.75rem"
-            className="flex-1"
+            className={`flex-1 ${styles.workSurface} ${styles[workActivityById[experience.id]]}`}
             duration={Math.floor(Math.random() * 10000 + 10000)}
           >
-            <div className="flex flex-col gap-2 p-3 py-6 md:p-5 lg:flex-row lg:items-center lg:p-10">
+            <div className="flex flex-col gap-2 px-3 pb-10 pt-6 md:px-5 md:pb-12 md:pt-5 lg:flex-row lg:items-center lg:px-10 lg:pb-14 lg:pt-10">
               <Image
                 width={95}
                 height={87}
                 src={experience.thumbnail}
-                alt={t(experience.titleKey)}
+                alt=""
                 sizes="(min-width: 1024px) 128px, (min-width: 768px) 80px, 64px"
-                className="w-16 md:w-20 lg:w-32"
+                className="h-auto w-16 shrink-0 md:w-20 lg:w-32"
               />
 
               <div className="lg:ms-5">
@@ -40,6 +45,7 @@ export const Experience = () => {
                 </p>
               </div>
             </div>
+            <WorkActivity kind={workActivityById[experience.id]} />
           </Button>
         ))}
       </div>

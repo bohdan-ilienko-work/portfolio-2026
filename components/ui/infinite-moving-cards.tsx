@@ -2,7 +2,10 @@
 
 import {useEffect, useRef, useState} from 'react';
 
+import {CardActivity} from '@/components/card-activity';
 import {cn} from '@/lib/utils';
+
+import styles from '../card-activity.module.css';
 
 type TestimonialItem = {
   quote: string;
@@ -107,7 +110,7 @@ export const InfiniteMovingCards = ({
       >
         {items.map((item, idx) => (
           <li
-            className="relative w-[90vw] max-w-full flex-shrink-0 rounded-2xl border border-b-0 p-5 md:w-[60vw] md:p-16"
+            className={`relative w-[90vw] max-w-full flex-shrink-0 rounded-2xl border border-b-0 p-5 md:w-[60vw] md:p-16 ${styles.host}`}
             style={{
               borderColor: 'var(--moving-card-border)',
               background: 'var(--surface-card)',
@@ -116,6 +119,7 @@ export const InfiniteMovingCards = ({
             }}
             key={idx}
           >
+            <CardActivity kind="achievement" />
             <blockquote>
               <div
                 aria-hidden="true"

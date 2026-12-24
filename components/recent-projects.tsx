@@ -4,12 +4,15 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
-import { FaLocationArrow } from 'react-icons/fa6';
+import { FaGithub, FaLocationArrow } from 'react-icons/fa6';
 
+import { CardActivity } from '@/components/card-activity';
+import { links } from '@/config';
 import { projects } from '@/data';
 import { deriveTechName } from '@/lib/chat/card-registry';
 import { cn } from '@/lib/utils';
 
+import styles from './card-activity.module.css';
 import { PinContainer } from './ui/3d-pin';
 
 type PopupState = null | {
@@ -57,9 +60,21 @@ export const RecentProjects = () => {
 
   return (
     <section id="projects" className="portfolio-section">
-      <h2 className="heading">
-        {t('headingPrefix')} <span className="text-purple">{t('headingHighlight')}</span>
-      </h2>
+      <div className="flex flex-col items-center gap-3 md:gap-4">
+        <h2 className="heading">
+          {t('headingPrefix')} <span className="text-purple">{t('headingHighlight')}</span>
+        </h2>
+        <Link
+          href={links.ownerGithub}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="inline-flex min-h-9 items-center gap-2 rounded-full border border-purple/60 bg-[--surface-card] px-3.5 py-1.5 text-sm font-semibold text-[--text-primary] transition-colors hover:border-purple hover:bg-[--surface-2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple"
+        >
+          <FaGithub aria-hidden="true" className="size-4" />
+          GitHub
+          <FaLocationArrow aria-hidden="true" className="size-2.5" />
+        </Link>
+      </div>
 
       <div className="mt-6 flex flex-wrap items-center justify-center gap-x-24 gap-y-6 sm:p-4 md:mt-10 md:gap-y-24">
         {projects.map(
@@ -103,8 +118,10 @@ export const RecentProjects = () => {
                   title={visitLabel}
                   href={link}
                   ctaLinks={[...mappedVisitLinks]}
-                  containerClassName="w-full sm:h-full"
+                  className={styles.host}
+                  containerClassName={cn('w-full sm:h-full', styles.trigger)}
                 >
+                  <CardActivity kind="project" />
                   <div className="relative mb-4 flex aspect-[16/10] w-full items-center justify-center overflow-hidden sm:mb-8 sm:w-[570px]">
                     <div
                       className="relative h-full w-full overflow-hidden lg:rounded-3xl"

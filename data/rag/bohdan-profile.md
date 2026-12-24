@@ -141,7 +141,7 @@ He delivers end-to-end web and mobile products with a focus on clean architectur
 
 ## Public links
 - LinkedIn: https://www.linkedin.com/in/bohdan-ilienko-692b232a5
-- GitHub: https://github.com/NureBohdanIlienko
+- GitHub: https://github.com/bohdan-ilienko-work
 - Portfolio repository: https://github.com/bohdan-ilienko-work/portfolio-2026
 
 ## Contacts

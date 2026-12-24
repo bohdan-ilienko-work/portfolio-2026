@@ -1,0 +1,160 @@
+.card {
+  isolation: isolate;
+  --activity-ink: 52 92 181;
+  --activity-signal: 2 132 199;
+  --activity-glow: 0.13;
+}
+
+.card[data-bento-activity='focus'] {
+  --activity-ink: 103 68 173;
+  --activity-signal: 92 57 208;
+}
+
+.card[data-bento-activity='contact'] {
+  --activity-ink: 226 222 255;
+  --activity-signal: 165 243 252;
+  --activity-glow: 0.2;
+}
+
+:global(.dark) .card[data-bento-activity='languages'] {
+  --activity-ink: 130 187 255;
+  --activity-signal: 103 232 249;
+}
+
+:global(.dark) .card[data-bento-activity='focus'] {
+  --activity-ink: 184 154 245;
+  --activity-signal: 165 180 252;
+}
+
+.card::after,
+.art {
+  position: absolute;
+  pointer-events: none;
+}
+
+.card::after {
+  z-index: 1;
+  inset: 0;
+  border: 1px solid rgb(var(--activity-ink) / 0.42);
+  border-radius: inherit;
+  background: radial-gradient(ellipse at right bottom, rgb(var(--activity-signal) / var(--activity-glow)), transparent 69%);
+  opacity: 0;
+  content: '';
+}
+
+.art {
+  z-index: 2;
+  right: 0.625rem;
+  bottom: 0.125rem;
+  width: min(57%, 15rem);
+  height: auto;
+  color: rgb(var(--activity-ink));
+  opacity: 0.42;
+}
+
+[data-bento-activity='languages'] .art {
+  width: min(45%, 11.5rem);
+}
+
+[data-bento-activity='focus'] .art {
+  right: 0;
+  bottom: 0;
+  width: min(54%, 26rem);
+}
+
+[data-bento-activity='contact'] .art {
+  right: 0.25rem;
+  bottom: -0.5rem;
+  width: min(57%, 14rem);
+  opacity: 0.35;
+}
+
+.panel {
+  fill: var(--surface-2);
+  fill-opacity: 0.66;
+}
+
+.status,
+.trace,
+.scan {
+  color: rgb(var(--activity-signal));
+  stroke: currentColor;
+}
+
+.status {
+  fill: currentColor;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.trace,
+.scan {
+  opacity: 0;
+}
+
+.trace {
+  stroke-dasharray: 1;
+  stroke-width: 2;
+}
+
+@media (max-width: 767px) {
+  .art,
+  [data-bento-activity='contact'] .art {
+    opacity: 0.3;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:is(:hover, :has(:focus-visible))::after {
+    opacity: 1;
+  }
+
+  .card:is(:hover, :has(:focus-visible)) .art {
+    opacity: 0.86;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card::after,
+  .art {
+    transition: opacity 210ms ease-out;
+  }
+
+  .card:is(:hover, :has(:focus-visible)) .trace {
+    animation: bento-trace 2.2s ease-out infinite;
+  }
+
+  .card:is(:hover, :has(:focus-visible)) .status {
+    animation: bento-status 2.2s ease-in-out infinite;
+  }
+
+  .card:is(:hover, :has(:focus-visible)) .status.delayed {
+    animation-delay: 400ms;
+  }
+
+  .card:is(:hover, :has(:focus-visible)) .status.late {
+    animation-delay: 800ms;
+  }
+
+  .card:is(:hover, :has(:focus-visible)) .scan {
+    animation: bento-scan 2.2s ease-out infinite;
+  }
+}
+
+@keyframes bento-trace {
+  0% { opacity: 0; stroke-dashoffset: 1; }
+  18%, 72% { opacity: 0.95; }
+  69%, 100% { stroke-dashoffset: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes bento-status {
+  0%, 62%, 100% { transform: scale(1); opacity: 0.42; }
+  78% { transform: scale(1.55); opacity: 1; }
+}
+
+@keyframes bento-scan {
+  0% { transform: translateY(0); opacity: 0; }
+  16% { opacity: 0.45; }
+  78%, 100% { transform: translateY(87px); opacity: 0; }
+}

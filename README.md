@@ -33,7 +33,7 @@ Required env variable:
 
 - Email: bohdan.ilienko.work@gmail.com
 - Telegram: https://t.me/b0urgeois
-- GitHub: https://github.com/NureBohdanIlienko
+- GitHub: https://github.com/bohdan-ilienko-work
 - Instagram: https://www.instagram.com/b0urgeo1s/
 - LinkedIn: https://www.linkedin.com/in/bohdan-ilienko-692b232a5/
 

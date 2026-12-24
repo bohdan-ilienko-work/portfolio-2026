@@ -16,7 +16,7 @@ export const links = {
   ownerLocation: "Remote worldwide",
   ownerTelegram: "https://t.me/b0urgeois",
   ownerInsta: "https://www.instagram.com/b0urgeo1s/",
-  ownerGithub: "https://github.com/NureBohdanIlienko",
+  ownerGithub: "https://github.com/bohdan-ilienko-work",
   ownerLinkedin: "https://www.linkedin.com/in/bohdan-ilienko-692b232a5/",
   get totalExperienceMonths() {
     const now = new Date();

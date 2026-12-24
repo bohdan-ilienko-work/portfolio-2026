@@ -3,9 +3,11 @@
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
+import { FaGithub } from 'react-icons/fa6';
 import { HiBars3, HiXMark } from 'react-icons/hi2';
 
 import { Monogram, focusRing } from '@/components/chat/ui';
+import { links } from '@/config';
 import { navItems } from '@/data';
 import { cn } from '@/lib/utils';
 
@@ -74,7 +76,7 @@ export const FloatingNav = ({ navItems, className }: FloatingNavProps) => {
     <nav
       ref={navRef}
       className={cn(
-        'fixed inset-x-0 top-4 z-[5000] mx-auto flex max-w-fit items-center justify-center space-x-4 rounded-3xl border px-3 py-3 md:top-10 md:py-5',
+        'fixed inset-x-0 top-4 z-[5000] mx-auto flex max-w-fit items-center justify-center gap-2.5 rounded-3xl border px-3 py-3 md:top-10 md:py-5 xl:gap-4',
         'border-[--border-medium] bg-[--surface-1] shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)]',
         'w-[calc(100vw-1rem)] md:w-auto',
         'transition-[transform,opacity] duration-200 motion-reduce:transition-none',
@@ -82,7 +84,7 @@ export const FloatingNav = ({ navItems, className }: FloatingNavProps) => {
         className
       )}
     >
-      <div className="hidden items-center space-x-4 lg:flex">
+      <div className="hidden items-center gap-2.5 lg:flex xl:gap-4">
         {navItems.map((navItem, idx) => (
           <Link
             key={`desktop-link-${idx}`}
@@ -120,7 +122,7 @@ export const FloatingNav = ({ navItems, className }: FloatingNavProps) => {
           type="button"
           onClick={() => setIsMobileMenuOpen((prev) => !prev)}
           aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[--border-medium] bg-[--surface-card] text-[--text-secondary] transition hover:text-[--text-primary]"
+          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[--border-medium] bg-[--surface-card] text-[--text-secondary] transition hover:text-[--text-primary]"
         >
           {isMobileMenuOpen ? <HiXMark className="h-5 w-5" /> : <HiBars3 className="h-5 w-5" />}
         </button>
@@ -133,6 +135,21 @@ export const FloatingNav = ({ navItems, className }: FloatingNavProps) => {
           <ThemeSwitcher />
         </div>
       </div>
+
+      <Link
+        href={links.ownerGithub}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="GitHub"
+        title="GitHub"
+        className={cn(
+          'inline-flex h-9 w-9 shrink-0 items-center justify-center gap-2 rounded-full border border-[--border-medium] bg-[--surface-card] text-xs font-medium text-[--text-secondary] transition-colors hover:border-[--border-strong] hover:text-[--text-primary] xl:w-auto xl:px-3',
+          focusRing
+        )}
+      >
+        <FaGithub aria-hidden="true" className="h-4 w-4" />
+        <span className="hidden xl:inline">GitHub</span>
+      </Link>
 
         {isMobileMenuOpen && (
           <div

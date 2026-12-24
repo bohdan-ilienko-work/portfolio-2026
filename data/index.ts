@@ -19,8 +19,7 @@ export const gridItems = [
     className: 'lg:col-span-3 md:col-span-3 md:row-span-2 lg:min-h-[30vh]',
     imgClassName: 'w-full h-full',
     titleClassName: 'justify-end',
-    img: '/bento-summary-v1.webp',
-    spareImg: ''
+    img: '/bento-summary-v1.webp'
   },
   {
     id: 2,
@@ -29,36 +28,34 @@ export const gridItems = [
     className: 'lg:col-span-2 md:col-span-2 md:row-span-2',
     imgClassName: '',
     titleClassName: 'justify-start',
-    img: '',
-    spareImg: ''
+    img: ''
   },
   {
     id: 3,
     className: 'md:col-span-5 md:row-span-3',
     imgClassName: '',
     titleClassName: 'min-w-0',
-    img: '',
-    spareImg: ''
+    img: ''
   },
   {
     id: 4,
     titleKey: 'items.languages.title',
     descriptionKey: 'items.languages.label',
     className: 'lg:col-span-2 md:col-span-2 md:row-span-1',
-    imgClassName: '',
+    imgClassName: 'h-full w-full',
     titleClassName: 'justify-start',
     img: '/bento-grid-v1.webp',
-    spareImg: '/b4.svg'
+    activity: 'languages'
   },
   {
     id: 5,
     titleKey: 'items.focus.title',
     descriptionKey: 'items.focus.label',
     className: 'lg:col-span-3 md:col-span-3 md:row-span-2',
-    imgClassName: 'absolute right-0 bottom-0 md:w-96 w-60',
+    imgClassName: 'h-full w-full',
     titleClassName: 'justify-center md:justify-start lg:justify-center',
-    img: '/undraw_code-review_jdgp.svg',
-    spareImg: '/bento-grid-v1.webp'
+    img: '/bento-grid-v1.webp',
+    activity: 'focus'
   },
   {
     id: 6,
@@ -68,7 +65,7 @@ export const gridItems = [
     imgClassName: '',
     titleClassName: 'justify-center md:max-w-full max-w-60 text-center',
     img: '',
-    spareImg: ''
+    activity: 'contact'
   }
 ] as const;
 

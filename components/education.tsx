@@ -3,7 +3,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 import {FaLocationArrow} from 'react-icons/fa6';
 
+import {EducationActivity} from '@/components/card-activity';
 import {educationItems} from '@/data';
+
+import styles from './card-activity.module.css';
+
+const educationActivityById = {1: 'diploma', 2: 'course'} as const;
 
 export const Education = () => {
   const t = useTranslations('cv');
@@ -18,7 +23,7 @@ export const Education = () => {
         {educationItems.map((item) => (
           <article
             key={item.id}
-            className="group relative overflow-hidden rounded-3xl border p-4"
+            className={`group relative overflow-hidden rounded-3xl border p-4 ${styles.host} ${styles[educationActivityById[item.id]]}`}
             style={{
               borderColor: 'var(--border-medium)',
               background: 'linear-gradient(to bottom, var(--surface-2), var(--surface-3))',
@@ -55,15 +60,20 @@ export const Education = () => {
                 {t(item.descriptionKey)}
               </p>
 
-              <Link
-                href={item.link}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="mt-5 inline-flex items-center text-sm text-purple transition-opacity hover:opacity-80 md:text-base"
-              >
-                {t(item.ctaLabelKey)}
-                <FaLocationArrow className="ms-3 h-3 w-3 md:h-4 md:w-4" />
-              </Link>
+              <div className="mt-5 flex items-center gap-2">
+                <Link
+                  href={item.link}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="inline-flex shrink-0 items-center text-sm text-purple transition-opacity hover:opacity-80 md:text-base"
+                >
+                  {t(item.ctaLabelKey)}
+                  <FaLocationArrow className="ms-3 h-3 w-3 md:h-4 md:w-4" />
+                </Link>
+                <div className={styles.educationArtSlot}>
+                  <EducationActivity kind={educationActivityById[item.id]} />
+                </div>
+              </div>
             </div>
           </article>
         ))}

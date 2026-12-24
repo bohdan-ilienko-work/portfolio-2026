@@ -10,6 +10,8 @@ import {links} from '@/config';
 import {cn} from '@/lib/utils';
 
 import {BackgroundGradientAnimation} from './background-gradient-animation';
+import {BentoActivity, type BentoActivityKind} from './bento-activity';
+import activityStyles from './bento-activity.module.css';
 import {MagicButton} from './magic-button';
 import {InView} from './in-view';
 
@@ -48,7 +50,7 @@ export const BentoGridItem = ({
   img,
   imgClassName,
   titleClassName,
-  spareImg,
+  activity,
   children
 }: {
   id?: number;
@@ -58,7 +60,7 @@ export const BentoGridItem = ({
   img?: string;
   imgClassName?: string;
   titleClassName?: string;
-  spareImg?: string;
+  activity?: BentoActivityKind;
   children?: React.ReactNode;
 }) => {
   const [copied, setCopied] = useState(false);
@@ -129,8 +131,11 @@ export const BentoGridItem = ({
 
   return (
     <div
+      data-bento-activity={activity}
       className={cn(
-        'group/bento relative row-span-1 flex flex-col justify-between space-y-4 overflow-hidden rounded-3xl border transition duration-200 hover:shadow-xl',
+        'relative row-span-1 flex flex-col justify-between space-y-4 overflow-hidden rounded-3xl border',
+        id !== 3 && !activity && 'group/bento transition duration-200 hover:shadow-xl',
+        activity && activityStyles.card,
         className
       )}
       style={{
@@ -148,15 +153,10 @@ export const BentoGridItem = ({
               height={541}
               src={img}
               alt=""
-              sizes={id === 1
+              sizes={id === 1 || id === 5
                 ? '(min-width: 1360px) 768px, (min-width: 768px) 60vw, calc(100vw - 40px)'
                 : '(min-width: 1360px) 512px, (min-width: 768px) 40vw, calc(100vw - 40px)'}
-              className={cn(
-                'object-cover object-center',
-                id === 5 &&
-                  'brightness-[0.5] saturate-[0.75] contrast-[0.94] transition duration-300',
-                imgClassName
-              )}
+              className={cn('object-cover object-center', imgClassName)}
             />
           )}
         </div>
@@ -171,27 +171,15 @@ export const BentoGridItem = ({
           />
         )}
 
-        <div className={cn('absolute right-0 -mb-5', id === 5 && 'w-full opacity-80')}>
-          {spareImg && (
-            <Image
-              width={208}
-              height={96}
-              src={spareImg}
-              alt=""
-              sizes="(min-width: 1360px) 768px, (min-width: 768px) 60vw, calc(100vw - 40px)"
-              className={cn(
-                'h-full w-full object-cover object-center',
-                id === 4 && 'invert opacity-60 dark:invert-0 dark:opacity-100'
-              )}
-            />
-          )}
-        </div>
-
-        {id === 6 && <BackgroundGradientAnimation />}
+        {id === 6 && <BackgroundGradientAnimation interactive={false} />}
+        {activity && <BentoActivity kind={activity} />}
 
         <div
           className={cn(
-            'relative flex min-h-40 flex-col p-5 px-5 transition duration-200 group-hover/bento:translate-x-2 md:h-full lg:p-10',
+            'relative flex min-h-40 flex-col p-5 md:h-full lg:p-10',
+            id !== 3 && !activity && 'transition duration-200 group-hover/bento:translate-x-2',
+            activity && 'z-10',
+            activity === 'languages' && 'sm:pr-[28%] lg:pr-[30%]',
             titleClassName
           )}
         >
