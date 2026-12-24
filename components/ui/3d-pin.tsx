@@ -21,25 +21,19 @@ export const PinContainer = ({
   return (
     <div
       className={cn(
-        "group/pin relative z-50  cursor-pointer",
+        "group/pin relative z-50 sm:cursor-pointer",
         containerClassName
       )}
     >
-      <div
-        style={{
-          perspective: "1000px",
-          transform: "rotateX(70deg) translateZ(0deg)",
-        }}
-        className="absolute left-1/2 top-1/2 ml-[0.09375rem] mt-4 -translate-x-1/2 -translate-y-1/2"
-      >
+      <div className="sm:absolute sm:left-1/2 sm:top-1/2 sm:ml-[0.09375rem] sm:mt-4 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:[perspective:1000px]">
         <div
           style={{
             borderColor: "var(--border-medium)",
             boxShadow: "var(--shadow-card)",
           }}
-          className="absolute left-1/2 top-1/2 flex items-start justify-start overflow-hidden rounded-2xl border p-4 -translate-x-1/2 -translate-y-1/2 motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover/pin:scale-[0.8] motion-safe:group-hover/pin:[rotate:x_40deg]"
+          className="flex items-start justify-start overflow-hidden rounded-2xl border p-4 sm:absolute sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:motion-safe:transition-transform sm:motion-safe:duration-500 sm:motion-safe:group-hover/pin:scale-[0.8] sm:motion-safe:group-hover/pin:[rotate:x_40deg]"
         >
-          <div className={cn(" relative z-50 ", className)}>{children}</div>
+          <div className={cn("relative z-50 w-full sm:w-auto", className)}>{children}</div>
         </div>
       </div>
       <PinPerspective title={title} href={href} ctaLinks={ctaLinks} />
@@ -62,7 +56,7 @@ export const PinPerspective = ({
       : [{ label: title || "Visit", href: href || "" }];
 
   return (
-    <div className="z-[60] flex h-80 w-full items-center justify-center opacity-0 motion-safe:transition-opacity motion-safe:duration-500 group-hover/pin:opacity-100 group-focus-within/pin:opacity-100">
+    <div className="z-[60] hidden h-80 w-full items-center justify-center opacity-0 motion-safe:transition-opacity motion-safe:duration-500 group-hover/pin:opacity-100 group-focus-within/pin:opacity-100 sm:flex">
       <div className="inset-0 -mt-2 h-full w-full flex-none">
         <div className="absolute bottom-1/2 left-1/2 flex -translate-x-1/2 -translate-y-[120px] gap-2">
           {links.map((linkItem) => (

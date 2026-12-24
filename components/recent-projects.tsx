@@ -24,6 +24,7 @@ export const RecentProjects = () => {
   const [activeSourcePopup, setActiveSourcePopup] = useState<PopupState>(null);
   const popupRef = useRef<HTMLDivElement | null>(null);
   const t = useTranslations('projects');
+  const visitLabel = t('visit');
 
   useEffect(() => {
     const onPointerDown = (event: MouseEvent) => {
@@ -55,12 +56,12 @@ export const RecentProjects = () => {
   }, []);
 
   return (
-    <section id="projects" className="py-20">
+    <section id="projects" className="py-12 sm:py-20">
       <h2 className="heading">
         {t('headingPrefix')} <span className="text-purple">{t('headingHighlight')}</span>
       </h2>
 
-      <div className="mt-10 flex flex-wrap items-center justify-center gap-x-24 gap-y-24 p-4">
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-x-24 gap-y-6 sm:mt-10 sm:gap-y-24 sm:p-4">
         {projects.map(
           (project) => {
             const {
@@ -82,6 +83,8 @@ export const RecentProjects = () => {
               label: t(visitLink.labelKey),
               href: visitLink.href
             }));
+            const mobileVisitLinks = (mappedVisitLinks.length ? mappedVisitLinks : [{ label: visitLabel, href: link }])
+              .filter(({ href }) => href !== sourceCode);
 
             const mappedSourceOptions = sourceOptions.map((sourceOption) => ({
               label: t(sourceOption.labelKey),
@@ -92,17 +95,17 @@ export const RecentProjects = () => {
               <div
                 key={id}
                 className={cn(
-                  'flex h-[31rem] w-[90vw] items-center justify-center sm:h-[35rem] sm:w-[570px] lg:min-h-[31rem]',
-                  roadmap && 'h-[36rem] sm:h-[41rem]'
+                  'flex w-full items-center justify-center sm:h-[35rem] sm:w-[570px] lg:min-h-[31rem]',
+                  roadmap && 'sm:h-[41rem]'
                 )}
               >
                 <PinContainer
-                  title={t('visit')}
+                  title={visitLabel}
                   href={link}
                   ctaLinks={[...mappedVisitLinks]}
-                  containerClassName="h-full w-full"
+                  containerClassName="w-full sm:h-full"
                 >
-                  <div className="relative mb-8 flex aspect-[16/10] w-[80vw] items-center justify-center overflow-hidden sm:w-[570px]">
+                  <div className="relative mb-4 flex aspect-[16/10] w-full items-center justify-center overflow-hidden sm:mb-8 sm:w-[570px]">
                     <div
                       className="relative h-full w-full overflow-hidden lg:rounded-3xl"
                       style={{ backgroundColor: 'var(--project-bg)' }}
@@ -143,7 +146,7 @@ export const RecentProjects = () => {
 
                   {roadmap && <p className="mt-2 text-sm font-medium text-[--text-primary] sm:text-base">{roadmap}</p>}
 
-                  <div className="mb-3 mt-4 flex flex-wrap items-end gap-x-4 gap-y-3">
+                  <div className="mt-4 flex flex-wrap items-end gap-x-4 gap-y-3 sm:mb-3">
                     <ul className="flex flex-[1_1_100%] flex-wrap gap-1.5 sm:flex-[1_1_22rem]">
                       {iconLists.map((icon) => (
                         <li key={icon} className="flex items-center gap-1.5 rounded-lg border border-[--border-medium] bg-[--surface-card] px-2 py-1 text-xs font-medium text-[--text-primary] sm:text-[13px]">
@@ -159,6 +162,18 @@ export const RecentProjects = () => {
                         </li>
                       ))}
                     </ul>
+
+                    {mobileVisitLinks.map(({ label, href }) => (
+                      <Link
+                        key={href}
+                        href={href}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="text-sm font-medium text-[--text-primary] decoration-purple underline-offset-4 hover:underline sm:hidden"
+                      >
+                        {label}
+                      </Link>
+                    ))}
 
                     <div className="relative ml-auto flex shrink-0 items-center justify-center">
                       {mappedSourceOptions.length > 0 ? (
@@ -189,7 +204,7 @@ export const RecentProjects = () => {
                           {activeSourcePopup?.projectId === id && (
                             <div
                               ref={popupRef}
-                              className="absolute bottom-full right-0 z-[220] mb-3 w-72 rounded-2xl border p-4 backdrop-blur-sm"
+                              className="absolute bottom-full right-0 z-[220] mb-3 w-[min(18rem,calc(100vw-4.5rem))] rounded-2xl border p-4 backdrop-blur-sm sm:w-72"
                               style={{
                                 borderColor: 'var(--border-medium)',
                                 background: 'linear-gradient(to bottom, var(--popup-from), var(--popup-to))',

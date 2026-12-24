@@ -1,29 +1,11 @@
-'use client';
-
-import dynamic from 'next/dynamic';
+import Image from 'next/image';
 import {useTranslations} from 'next-intl';
-import Link from 'next/link';
 import {FaDownload, FaEye} from 'react-icons/fa6';
 
 import {links} from '@/config';
+import cvPreview from '@/public/cv-preview.webp';
 
-const CvLoading = () => {
-  const t = useTranslations('cv');
-
-  return (
-    <div
-      className="flex h-[320px] items-center justify-center text-sm sm:h-[360px] md:h-[420px]"
-      style={{color: 'var(--text-muted)'}}
-    >
-      {t('loadingPreview')}
-    </div>
-  );
-};
-
-const CvPdfPreview = dynamic(() => import('./cv-pdf-preview').then((m) => m.CvPdfPreview), {
-  ssr: false,
-  loading: () => <CvLoading />
-});
+const actionClassName = 'inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-[--border-medium] bg-[--overlay-subtle] px-4 py-2 text-xs font-semibold text-[--text-primary] transition hover:border-purple/70 md:w-auto';
 
 export const Cv = () => {
   const t = useTranslations('cv');
@@ -74,56 +56,26 @@ export const Cv = () => {
             </div>
 
             <div className="grid w-full grid-cols-1 gap-2 sm:grid-cols-2 md:w-auto md:flex md:items-center">
-              <Link href={links.ownerCvFile} target="_blank" rel="noreferrer noopener" className="w-full">
-                <button
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border px-4 py-2 text-xs font-semibold transition md:w-auto"
-                  style={{
-                    borderColor: 'var(--border-medium)',
-                    backgroundColor: 'var(--overlay-subtle)',
-                    color: 'var(--text-primary)'
-                  }}
-                >
-                  <FaEye className="opacity-90" />
-                  {t('open')}
-                </button>
-              </Link>
+              <a href={links.ownerCvFile} target="_blank" rel="noreferrer noopener" className={actionClassName}>
+                <FaEye className="opacity-90" />
+                {t('open')}
+              </a>
 
-              <Link href={links.ownerCvGoogle} target="_blank" rel="noreferrer noopener" className="w-full">
-                <button
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border px-4 py-2 text-xs font-semibold transition md:w-auto"
-                  style={{
-                    borderColor: 'var(--border-medium)',
-                    backgroundColor: 'var(--overlay-subtle)',
-                    color: 'var(--text-primary)'
-                  }}
-                >
-                  <FaDownload className="opacity-90" />
-                  {t('download')}
-                </button>
-              </Link>
+              <a href={links.ownerCvGoogle} target="_blank" rel="noreferrer noopener" className={actionClassName}>
+                <FaDownload className="opacity-90" />
+                {t('download')}
+              </a>
             </div>
           </div>
         </div>
 
-        <div className="relative p-2 md:p-3">
-          <div
-            className="pointer-events-none absolute inset-0"
-            style={{background: 'linear-gradient(to bottom, transparent, transparent, rgba(var(--surface-1-rgb), 0.3))'}}
+        <div className="bg-[--cv-preview-bg] p-2 md:p-3">
+          <Image
+            src={cvPreview}
+            alt={t('resumePreview')}
+            sizes="(max-width: 639px) calc(100vw - 60px), 576px"
+            className="mx-auto h-auto w-full max-w-xl rounded-lg border border-[--border-medium]"
           />
-
-          <div
-            className="relative overflow-hidden rounded-2xl border"
-            style={{
-              borderColor: 'var(--border-medium)',
-              backgroundColor: 'var(--cv-preview-bg)'
-            }}
-          >
-            <div
-              className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16"
-              style={{background: `linear-gradient(to bottom, transparent, var(--cv-fade-to))`}}
-            />
-            <CvPdfPreview fileUrl={links.ownerCvFile} />
-          </div>
         </div>
       </div>
     </section>
