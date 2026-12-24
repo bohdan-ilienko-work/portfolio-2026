@@ -110,8 +110,8 @@ export const RecentProjects = () => {
               <div
                 key={id}
                 className={cn(
-                  'flex w-full items-center justify-center sm:h-[35rem] sm:w-[570px] lg:min-h-[31rem]',
-                  roadmap && 'sm:h-[41rem]'
+                  'flex w-full items-center justify-center sm:min-h-[35rem] sm:w-[570px]',
+                  roadmap && 'sm:min-h-[41rem]'
                 )}
               >
                 <PinContainer
@@ -119,10 +119,10 @@ export const RecentProjects = () => {
                   href={link}
                   ctaLinks={[...mappedVisitLinks]}
                   className={styles.host}
-                  containerClassName={cn('w-full sm:h-full', styles.trigger)}
+                  containerClassName={cn('w-full sm:w-[604px] sm:shrink-0', styles.trigger)}
                 >
                   <CardActivity kind="project" />
-                  <div className="relative mb-4 flex aspect-[16/10] w-full items-center justify-center overflow-hidden sm:mb-8 sm:w-[570px]">
+                  <div className="relative mb-4 flex aspect-[16/10] w-full items-center justify-center overflow-hidden sm:mb-8">
                     <div
                       className="relative h-full w-full overflow-hidden lg:rounded-3xl"
                       style={{ backgroundColor: 'var(--project-bg)' }}
