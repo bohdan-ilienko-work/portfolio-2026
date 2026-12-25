@@ -294,12 +294,20 @@
   ],
   "languages": [
     {
-      "name": "English",
-      "level": "Working proficiency"
+      "name": "Ukrainian",
+      "level": "Native"
     },
     {
-      "name": "Ukrainian",
-      "level": "Fluent"
+      "name": "Russian",
+      "level": "Native"
+    },
+    {
+      "name": "English",
+      "level": "B1"
+    },
+    {
+      "name": "Bulgarian",
+      "level": "Basic"
     }
   ],
   "source": {

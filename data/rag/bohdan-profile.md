@@ -136,8 +136,10 @@ He delivers end-to-end web and mobile products with a focus on clean architectur
 - JWT auth and Swagger docs for reporting
 
 ## Languages
-- English: working proficiency for effective team communication
-- Ukrainian: fluent
+- Ukrainian: native
+- Russian: native
+- English: B1
+- Bulgarian: basic
 
 ## Public links
 - LinkedIn: https://www.linkedin.com/in/bohdan-ilienko-692b232a5

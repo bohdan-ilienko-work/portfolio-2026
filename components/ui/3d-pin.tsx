@@ -3,6 +3,8 @@ import type { CSSProperties, ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
+import styles from './3d-pin.module.css';
+
 export const PinContainer = ({
   children,
   title,
@@ -22,6 +24,7 @@ export const PinContainer = ({
     <div
       className={cn(
         "group/pin relative z-50 sm:cursor-pointer",
+        styles.pin,
         containerClassName
       )}
     >
@@ -32,7 +35,7 @@ export const PinContainer = ({
             borderColor: "var(--border-medium)",
             boxShadow: "var(--shadow-card)",
           }}
-          className="overflow-hidden rounded-2xl border p-4 sm:motion-safe:transition-transform sm:motion-safe:duration-500 sm:motion-safe:group-hover/pin:[transform:rotateX(40deg)_scale(.8)]"
+          className={cn('overflow-hidden rounded-2xl border p-4', styles.face)}
         >
           <div className={cn("relative z-50", className)}>{children}</div>
         </div>
@@ -57,7 +60,7 @@ export const PinPerspective = ({
       : [{ label: title || "Visit", href: href || "" }];
 
   return (
-    <div className="pointer-events-none absolute inset-0 z-[60] hidden opacity-0 motion-safe:transition-opacity motion-safe:duration-500 group-hover/pin:opacity-100 group-focus-within/pin:opacity-100 sm:block">
+    <div className={cn('pointer-events-none absolute inset-0 z-[60] opacity-0 motion-safe:transition-opacity motion-safe:duration-500 group-hover/pin:opacity-100 group-focus-within/pin:opacity-100', styles.hoverOverlay)}>
       <div className="absolute bottom-1/2 left-1/2 flex -translate-x-1/2 -translate-y-[120px] gap-2">
         {links.map((linkItem) => (
           <Link

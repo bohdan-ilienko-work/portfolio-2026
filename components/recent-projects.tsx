@@ -14,6 +14,7 @@ import { cn } from '@/lib/utils';
 
 import styles from './card-activity.module.css';
 import { PinContainer } from './ui/3d-pin';
+import pinStyles from './ui/3d-pin.module.css';
 
 type PopupState = null | {
   projectId: number;
@@ -98,8 +99,9 @@ export const RecentProjects = () => {
               label: t(visitLink.labelKey),
               href: visitLink.href
             }));
-            const mobileVisitLinks = (mappedVisitLinks.length ? mappedVisitLinks : [{ label: visitLabel, href: link }])
-              .filter(({ href }) => href !== sourceCode);
+            const sourceHrefs: string[] = [sourceCode, ...sourceOptions.map(({ href }) => href)];
+            const directVisitLinks = (mappedVisitLinks.length ? mappedVisitLinks : [{ label: visitLabel, href: link }])
+              .filter(({ href }) => !sourceHrefs.includes(href));
 
             const mappedSourceOptions = sourceOptions.map((sourceOption) => ({
               label: t(sourceOption.labelKey),
@@ -180,13 +182,16 @@ export const RecentProjects = () => {
                       ))}
                     </ul>
 
-                    {mobileVisitLinks.map(({ label, href }) => (
+                    {directVisitLinks.map(({ label, href }) => (
                       <Link
                         key={href}
                         href={href}
                         target="_blank"
                         rel="noreferrer noopener"
-                        className="text-sm font-medium text-[--text-primary] decoration-purple underline-offset-4 hover:underline sm:hidden"
+                        className={cn(
+                          'min-h-10 items-center rounded-full border border-purple/60 bg-[--surface-card] px-3 text-sm font-medium text-[--text-primary] transition-colors hover:border-purple hover:bg-[--surface-2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple',
+                          pinStyles.directVisit
+                        )}
                       >
                         {label}
                       </Link>

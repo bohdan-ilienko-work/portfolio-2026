@@ -9,7 +9,7 @@ import path from 'node:path';
 import type { ChatRequest, ChatStreamEvent } from '@/lib/chat/protocol';
 
 import { createMetaSplitter, parseChatMeta } from './chat-meta';
-import { buildChatMessages } from './chat-prompt';
+import { buildChatMessages, spokenLanguageFacts } from './chat-prompt';
 import { createChatModel } from './chat-model';
 import { matchProjectIds, projectDocuments } from './project-knowledge';
 
@@ -205,7 +205,9 @@ const generateNode = async (state: typeof ChatState.State) => {
     'You are a personal assistant for Bohdan Ilienko.',
     'Name spelling rules are strict: English -> "Bohdan Ilienko", Russian -> "Богдан Ильенко", Ukrainian -> "Богдан Ільєнко".',
     'Never use these misspellings: "Иленко", "Илиенко".',
-    'Answer only using the provided context.',
+    'Answer in the language of the last user message using only the facts and context provided here.',
+    spokenLanguageFacts,
+    'Use these exact spoken language levels. For a general question about spoken languages, include each language and its level.',
     'If information is missing, clearly say that the data is not in the knowledge base yet.',
     'Keep planned project features separate from current functionality. If asked to list the portfolio projects, include every project found in the site project sources in the order they appear.',
     'Keep answers concise and factual.',
